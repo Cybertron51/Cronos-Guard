@@ -5,7 +5,6 @@
 ## 🏆 Hackathon Features
 
 -   **🔍 Static Analysis Integration**: Analyzes contract bytecode for vulnerabilities like Reentrancy and Arbitrary Sends.
--   **🛡️ Guardian Mode**: An "Auto-Pilot" safety toggle that automatically identifies and selects critical risks for intervention.
 -   **💎 Subscription Service (x402)**: Demonstrates a gasless subscription model where users pay for daily protection using x402 Facilitator auths.
 -   **⚡ Risk Simulation**: Physically forks the chain (simulated locally or via hardhat) to prove a contract is malicious before you revoke it.
 
@@ -68,8 +67,7 @@ npm run dev
 3.  **Simulate Risk**: Click **"Simulate Malicious"** to approve the `MaliciousSpender` contract (0xd629...) on-chain.
 4.  **Scan**: The agent detects the risk.
     -   **Standard Mode**: You see a "High Risk" alert.
-    -   **Guardian Mode**: Toggle "Guardian Mode" on. The risk is auto-selected, and a mock "Auto-Simulate" runs to prove the danger.
-5.  **Intervene**: Click "**Execute Guardian Intervention**" (Revoke) to clear the approval.
+5.  **Intervene**: Click Revoke to clear the approval.
 6.  **Verify**: Re-scan to see the "All Clear" status.
 
 ## ⚠️ Disclaimer
