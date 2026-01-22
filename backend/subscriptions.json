@@ -1,0 +1,14 @@
+{
+  "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045": {
+    "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+    "auths": [],
+    "nextScan": 1769078813060,
+    "planId": "test_plan"
+  },
+  "0x7EA2e3381623cFB66Bc89e41B1e8B09172963799": {
+    "address": "0x7EA2e3381623cFB66Bc89e41B1e8B09172963799",
+    "auths": [],
+    "nextScan": 1769123552235,
+    "planId": "7_days_premium"
+  }
+}
