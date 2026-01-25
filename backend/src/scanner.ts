@@ -134,47 +134,8 @@ export async function scanWallet(address: string, settings?: any): Promise<ScanR
         console.log("Static Analysis tools detected. Scanning applicable approvals...");
 
         for (const app of analyzedApprovals) {
-            // MOCK FOR DEMO: If likely the malicious contract, inject findings
-            if (app.spender === "0xd62991EA148F378B1d4D3e899940aF9895845757") {
-                console.log(`[Simulation] Analyzing bytecode for MaliciousSpender... (simulating latency)`);
-                await new Promise(r => setTimeout(r, 2000)); // 2s delay
-
-                console.log(`Injecting Mock Slither results for MaliciousSpender...`);
-                const mockSlitherIssues: StaticIssue[] = [
-                    {
-                        detector: "arbitrary-send-erc20",
-                        impact: "High",
-                        description: "The function drain(address,uint256) allows anyone to transfer tokens."
-                    },
-                    {
-                        detector: "reentrancy-eth",
-                        impact: "Medium",
-                        description: "Reentrancy in withdraw() allows draining funds."
-                    }
-                ];
-                app.slitherIssues = mockSlitherIssues;
-                RiskEngine.applyStaticAnalysis(app, mockSlitherIssues, []);
-            }
-
-            // MOCK FOR DEMO: Phishing Proxy with Delegatecall Risk
-            if (app.spender === "0x8F4d729b35D4C2Eaca6A57E0c3e8De8645357F97") {
-                console.log(`[Simulation] Analyzing bytecode call graph for PhishingProxy... (simulating latency)`);
-                await new Promise(r => setTimeout(r, 2500)); // 2.5s delay to feel distinct
-
-                console.log(`Injecting Mock Mythril results for PhishingProxy...`);
-                const mockProxyIssues: StaticIssue[] = [
-                    {
-                        detector: "delegatecall-to-arbitrary-address",
-                        impact: "Critical",
-                        description: "Contract delegatecalls to a user-supplied address, allowing complete takeover."
-                    }
-                ];
-                app.mythrilIssues = mockProxyIssues;
-                RiskEngine.applyStaticAnalysis(app, [], mockProxyIssues);
-                continue;
-            }
-
             // Real analysis logic (skipped if executable missing)
+            // We use Mythril for bytecode analysis as Slither requires source code.
             try {
                 // If it's a contract, try to get code
                 const code = await provider.getCode(app.spender);
@@ -195,6 +156,7 @@ export async function scanWallet(address: string, settings?: any): Promise<ScanR
             }
         }
     }
+
 
     // Global Score Strategy: Weakest Link
     // If no approvals found (secure), score is 100
